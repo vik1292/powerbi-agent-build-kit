@@ -30,7 +30,7 @@ The leak scan still runs on every commit, because Git runs it, not Claude. The r
 |---|---|
 | `pbi-researcher` | `docs/REQUIREMENTS.md`, `docs/METRICS.md`, `docs/SOURCES.md` |
 | `pbi-model-builder` | The `.SemanticModel` folder |
-| `pbi-report-builder` | The `.Report` folder |
+| `pbi-report-builder` | `docs/PAGES.md`, the `.Report` folder |
 | `pbi-validator` | `validation/queries/`, `validation/TEST_LOG.md` |
 | All four | Their own handoff in `docs/handoffs/` |
 

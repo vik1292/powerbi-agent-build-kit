@@ -53,4 +53,22 @@ Keep credentials out of files. The user switches parameters in the published cop
 
 ## Report pages
 
-Generated layouts are the weakest part, so have the user build one template page by hand in Desktop. Copy its visuals and change the bindings, positions and names. Each visual needs a unique `name`. Visual quality is the user's call: valid JSON can still look wrong.
+The user approves the page plan in `docs/PAGES.md`, then builds one template page by hand in Desktop with one visual of each type in the plan, including the title text box, and slicers in the style the plan uses. Copy those visuals and change the fields, positions and names. Each visual needs a unique `name`. Don't write a visual type from memory: if the template lacks one, ask the user to add it. Before release, the user deletes the template page. Layout rules and the review list are in `report-design.md`.
+
+Mistakes that load without a clear error:
+
+- **Field slots.** Use the slots (`queryState` roles) of the visual you copied. A wrong slot leaves the visual empty.
+
+  | Visual | Slots |
+  |---|---|
+  | `cardVisual` | `Data` (the older `card` uses `Values`) |
+  | `columnChart`, `barChart`, `lineChart` and clustered versions | `Category`, `Y`, optional `Series` |
+  | `tableEx` | `Values` |
+  | `pivotTable` | `Rows`, `Columns`, `Values` |
+  | `slicer` | `Values` |
+
+- **Measure or column.** A measure is bound as `Measure`, a column as `Column`. Table and field names must match the TMDL exactly, in the field and in its `queryRef`.
+- **Sorting.** `sortDefinition` goes inside `query`, next to `queryState`. Anywhere else it is ignored or rejected.
+- **Titles and formatting.** `visualContainerObjects` goes inside `visual`, next to `objects`. Text values keep their inner quotes: `"'No-shows'"`.
+- **Outdated types.** Don't create `multiRowCard`, `map` or `filledMap`. Don't add custom visuals.
+- **Editing JSON.** Change it with the edit tool. PowerShell's `ConvertTo-Json` cuts off deep levels, and search-and-replace scripts break the nesting.

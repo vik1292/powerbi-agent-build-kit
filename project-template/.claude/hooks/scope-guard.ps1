@@ -6,7 +6,7 @@ try { $in = [Console]::In.ReadToEnd() | ConvertFrom-Json } catch {
 $allowed = @{
     'pbi-researcher'     = '^docs/(REQUIREMENTS|METRICS|SOURCES)\.md$'
     'pbi-model-builder'  = '^[^/]+\.SemanticModel/'
-    'pbi-report-builder' = '^[^/]+\.Report/'
+    'pbi-report-builder' = '^([^/]+\.Report/|docs/PAGES\.md$)'
     'pbi-validator'      = '^validation/(queries/|TEST_LOG\.md$)'
 }
 $agent = [string]$in.agent_type

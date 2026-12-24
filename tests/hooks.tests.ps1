@@ -9,6 +9,9 @@ foreach ($c in @(
     @('pbi-model-builder', 'A.SemanticModel/definition/model.tmdl', 0),
     @('pbi-model-builder', 'A.SemanticModel/../docs/METRICS.md', 2),
     @('pbi-report-builder', 'docs/handoffs/T-015.md', 0),
+    @('pbi-report-builder', 'docs/PAGES.md', 0),
+    @('pbi-report-builder', 'docs/PAGES.md.txt', 2),
+    @('pbi-model-builder', 'docs/PAGES.md', 2),
     @('', 'docs/STATUS.md', 0)
 )) {
     $json = @{ agent_type = $c[0]; tool_input = @{ file_path = (Join-Path $p $c[1]) } } | ConvertTo-Json -Compress

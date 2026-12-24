@@ -32,7 +32,7 @@ Don't start a phase until the user has approved the gate before it. Record who a
 | 1 Research | `pbi-researcher` | Requirements, metrics, source map; then the main session makes synthetic data to match | Business owner signs `METRICS.md` |
 | 2 Model | `pbi-validator` for SQL, then `pbi-model-builder` | Reconciliation SQL, TMDL | Opens and refreshes in Desktop |
 | 3 Validate model | `pbi-validator` | Reconciliation log | Every metric within tolerance |
-| 4 Report | `pbi-report-builder` | PBIR pages | User reviews every page |
+| 4 Report | `pbi-report-builder` | Page plan, then PBIR pages | User approves the page plan before anything is built, then reviews every page |
 | 5 Final validation | `pbi-validator` | Test log, security and speed checks | User acceptance passes |
 | 6 Release | main session | Runbook, release notes | User publishes; production totals reconcile |
 
@@ -47,6 +47,7 @@ These are in the same folder. Read one when its moment comes, not all of them at
 - `compliance.md`: setup questions, where PHI hides, release checks
 - `modeling.md`: before designing tables, writing measures or naming anything
 - `powerbi-files.md`: before editing TMDL or PBIR, or when Desktop won't open the project
+- `report-design.md`: before planning or building a report page, and when the user reviews one
 - `validation.md`: before writing reconciliation SQL, and before phases 3 and 5
 - `blocked-features.md`: when skills, hooks, subagents or scripts don't work here
 - `prompts.md`: prompts to paste when Claude doesn't pick up the project or can't start an agent

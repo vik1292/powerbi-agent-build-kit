@@ -2,6 +2,8 @@
 
 Parts of `modeling.md`, `powerbi-files.md` and `validation.md` are adapted from the `semantic-model-authoring` skill in Microsoft's skills-for-fabric: https://github.com/microsoft/skills-for-fabric
 
+`report-design.md`, and the report rules in `powerbi-files.md`, are adapted from the `powerbi-report-cli` skill in the same repository.
+
 MIT License
 
 Copyright (c) 2026 Microsoft Corporation

@@ -2,6 +2,14 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.6.0 - 2026-12-24
+Rules adapted from the report skill in Microsoft's skills-for-fabric (MIT):
+- The report builder writes a page plan, `docs/PAGES.md`, and the user approves it before any page is built
+- New `report-design.md` guide: choosing visuals, layout, wording, access, and a review list with usual causes
+- `powerbi-files.md` lists the field slots of common visuals and mistakes that load without a clear error
+- No results in titles, text boxes or alt text
+- New projects have 20 tasks: planning is T-014, and the later ones moved down by one. A project that is already in phase 4 can carry on as it is
+
 ## 0.5.0 - 2026-12-23
 Rules adapted from Microsoft's skills-for-fabric (MIT):
 - New `modeling.md` guide: shape, relationships, date table, DAX, names and security

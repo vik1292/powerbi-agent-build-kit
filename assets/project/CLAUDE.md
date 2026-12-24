@@ -25,6 +25,7 @@ Don't start a phase until the user has approved the gate before it. Record appro
 - `docs/METRICS.md`: approved definitions. The only source for what a number means.
 - `docs/SOURCES.md`: tables, columns and mapping
 - `docs/REQUIREMENTS.md`: audience, questions, pages
+- `docs/PAGES.md`: approved plan for each report page
 - `*.SemanticModel/`: TMDL. `*.Report/`: PBIR JSON.
 - `validation/`: queries, aggregate results, test log
 

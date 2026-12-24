@@ -60,8 +60,10 @@ You have no SQL Server for the pilot, so the SQL results are ready-made.
 | No-show rate | 0.1820, shown as 18.2% |
 
 ## 5. Report
-- [ ] Build one simple page by hand in Desktop, with a card, a column chart, a table and a slicer. Save.
-- [ ] Say "continue" to have the report page built. Open it, and write down what looks wrong.
+- [ ] Say "continue" to get a page plan in `docs/PAGES.md`. Ask for one page with a card, a column chart, a table and a slicer. Change what you don't like, then approve it.
+- [ ] Build a template page by hand in Desktop with one visual of each type in the plan. It doesn't have to look good. Save and close.
+- [ ] Say "continue" to have the page built. Open it and go through the review list in `docs/guide/report-design.md`.
+- [ ] Describe what is wrong in words, and let Claude fix it once. Write down what it couldn't fix.
 
 ## 6. Send back
 Copy this into a message or an issue. Attach `docs/handoffs/`, `docs/STATUS.md` and `validation/TEST_LOG.md`.
@@ -75,7 +77,8 @@ Restart test: did "continue" pick the right task?
 Model: did it open and refresh? Error messages:
 DAX queries: did they run? Did the clinic cut come back empty?
 Did the totals match?
-Report page: did it open? What looked wrong?
+Page plan: did you have to change much?
+Report page: did it open? What failed on the review list, before and after one fix?
 Where I got stuck or had to guess:
 Last step I finished:
 ```
