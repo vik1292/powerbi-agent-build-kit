@@ -10,7 +10,10 @@ $bad = 0
 foreach ($r in $runs) {
     $r.Process.WaitForExit()
     Write-Output "== $($r.Name)"
-    Get-Content $r.Log, "$($r.Log).err"
+    $lines = @(Get-Content $r.Log, "$($r.Log).err")
+    $lines
+    # GitHub shows these on the run page, without opening the log.
+    if ($env:GITHUB_ACTIONS) { $lines | Where-Object { $_ -like 'FAIL*' } | ForEach-Object { "::error::$($r.Name): $_" } }
     if ($r.Process.ExitCode -ne 0) { $bad++ }
     Remove-Item $r.Log, "$($r.Log).err"
 }

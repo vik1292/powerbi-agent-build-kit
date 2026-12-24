@@ -5,8 +5,10 @@ function Use-LocalShell([string]$dir) {
     [IO.File]::WriteAllText($f, [IO.File]::ReadAllText($f).Replace('powershell.exe', 'pwsh'))
 }
 function Said([string]$pattern) { return [bool]($output -match $pattern) }
-$temporary = { @(Get-ChildItem ([IO.Path]::GetTempPath()) -Filter 'pbi-doctor-*').Count }
-$before = & $temporary
+# A temp folder of its own, so that leftovers can only come from this test.
+$own = Join-Path ([IO.Path]::GetTempPath()) ('doctor test ' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$null = New-Item -ItemType Directory $own
+$env:TEMP = $own; $env:TMP = $own; $env:TMPDIR = $own
 
 # A finished setup
 $p = New-Project
@@ -26,7 +28,8 @@ Check 'planted value is not printed' (-not (Said '6789')) $output
 # A broken setup
 $q = New-Project
 git -C $q config --unset core.hooksPath
-git -C $q config user.name ''
+# Written to the file, because Windows PowerShell 5.1 drops an empty argument.
+[IO.File]::AppendAllText((Join-Path $q '.git/config'), "[user]`n`tname =`n")
 Write-File $q '.claude/settings.json' ([IO.File]::ReadAllText((Join-Path $q '.claude/settings.json')).Replace('powershell.exe', 'no-such-shell'))
 Write-File $q 'tools/leak-scan.ps1' 'exit 0'
 Write-File $q 'A.pbip' '{}'
@@ -50,5 +53,5 @@ Remove-Item -LiteralPath (Join-Path $r '.claude/hooks/scope-guard.ps1')
 Invoke-Script (Join-Path $r 'tools/doctor.ps1')
 foreach ($want in 'not a Git repo', 'stops even a clean commit', 'PreToolUse hook script is missing') { Check "reports: $want" (Said "^FIX .*$want") $output }
 Check 'a missing Power BI project is only a note' (Said '^NOTE .*Power BI project') $output
-Check 'temporary folders are removed' ((& $temporary) -le $before)
-Complete-Tests $p, $q, $r
+Check 'temporary folders are removed' (-not @(Get-ChildItem $own -Filter 'pbi-doctor-*').Count)
+Complete-Tests $own
