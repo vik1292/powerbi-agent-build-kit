@@ -39,6 +39,13 @@ Saved 2026-12-22. Contains no company data.
 
 The second Git command makes the leak scan run before every commit. Each new clone needs it again.
 
+## Check the setup
+In the project folder, run:
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\doctor.ps1
+```
+It lists what's wrong and how to fix it, and changes nothing in the project. Run it after setup, on each new clone, and when hooks or commits misbehave. If PowerShell refuses to run it at all, company policy blocks scripts: ask IT, because the leak scan is blocked too.
+
 ## On a Mac
 Install PowerShell (`brew install powershell`) and change `powershell.exe` to `pwsh` in `.claude/settings.json`. In the install step, use `mkdir -p` and forward slashes. Power BI Desktop itself still needs Windows.
 

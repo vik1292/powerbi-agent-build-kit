@@ -2,6 +2,9 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.3.0 - 2026-12-23
+- Added `tools/doctor.ps1`, which checks the computer and project setup, tries the leak scan on an invented value, and says how to fix each problem
+
 ## 0.2.0 - 2026-12-23
 - The leak scan runs before every commit, on the staged content
 - It now also finds identifying CSV columns, small groups in results, long numbers in saved filters, fixed values in roles, more kinds of inline data, birth dates, and files it can't read

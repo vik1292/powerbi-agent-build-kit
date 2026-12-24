@@ -2,7 +2,7 @@
 name: powerbi-agent-build
 description: Plan, build and validate a Power BI dashboard with Claude Code subagents in a HIPAA or other restricted environment, with no MCP servers, plugins or connectors. Use when setting up the project repo and agents, resuming a build ("continue", "where did we leave off", "next task"), running a research, model, report or validation phase on a PBIP project, writing TMDL or PBIR files, reconciling DAX to SQL, or checking files for PHI before a commit, even if the user only says "start the dashboard project".
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Power BI agent build
@@ -33,14 +33,16 @@ If PHI appears in a file, a message or a tool result, stop. Don't repeat, summar
 4. Make sure the folder is a Git repo, in an approved location. The Stop hook and the leak scan need Git. Check `git config core.hooksPath`: if the company already sets one, ask the user before replacing it. Otherwise run `git config core.hooksPath .githooks`, so the leak scan runs before every commit. Each new clone needs this again.
 5. Ask the user to create a blank project in Power BI Desktop and save it as **Power BI project (.pbip)** in the folder. Desktop must create the first files so their schema versions match the installed release. Keep the path short, and out of OneDrive and SharePoint.
 6. Fill in the placeholders in `CLAUDE.md`, `docs/STATUS.md` and `docs/TASKS.md`. Commit.
-7. Have the user restart Claude Code in the folder, then check `/agents` and `/hooks`. If the organization blocks hooks, tell the user: the session protocol in `CLAUDE.md` still applies, but nothing enforces it.
+7. Run `tools/doctor.ps1` the same way as the scaffold. Fix each FIX it lists, or tell the user what only they can fix. A minimum cell size still waiting on compliance stays open.
+8. Have the user restart Claude Code in the folder, then check `/agents` and `/hooks`. If the organization blocks hooks, tell the user: the session protocol in `CLAUDE.md` still applies, but nothing enforces it.
 
 ## Resume
 
 1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`, then the last handoff.
 2. Check that the files agree with the repo (`git status`, recent commits). If they disagree, trust the repo, fix the docs first and say what was wrong.
 3. State the next action in one sentence and start it. Don't ask what to do when STATUS already says.
-4. If the next action is a user gate, say exactly what the user must do and stop there.
+4. If hooks or commits misbehave, or this is a new clone, run `tools/doctor.ps1` first.
+5. If the next action is a user gate, say exactly what the user must do and stop there.
 
 ## Run a task
 

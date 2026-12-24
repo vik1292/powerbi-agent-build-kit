@@ -10,13 +10,14 @@ This covers Claude in the browser or desktop app, without Claude Code. The same 
    ```
    git init
    git config core.hooksPath .githooks
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\leak-scan.ps1
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\doctor.ps1
    ```
+   Fix what it lists. It's fine if Claude Code isn't found.
 
 ## Work
 
 1. Run each role as its own chat. Paste the body of the matching file from the project's `.claude/agents/` as the first message.
-2. Run the leak scan before attaching anything. Attach `CLAUDE.md`, `STATUS.md`, the task row and only the files that task needs.
+2. Run `tools\leak-scan.ps1` the same way before attaching anything. Attach `CLAUDE.md`, `STATUS.md`, the task row and only the files that task needs.
 3. Ask for complete files back, not fragments. Save them into the project and open it in Desktop.
 4. End each chat by asking for the handoff note and updated `STATUS.md`. Save and commit both. The leak scan runs on every commit.
 
