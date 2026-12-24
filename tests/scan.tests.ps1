@@ -20,6 +20,8 @@ $cases = @(
     @('validation/results/M-001_sql.csv', "Month,Value,cell_n`n2026-01,5,40`n2026-02,2,4", 'group smaller'),
     @('validation/results/M-002_dax.csv', "Date[Year Month],[Value],[cell_n]`r`n2026-01,5,`"1,240`"`r`n2026-02,0,0`r`n", ''),
     @('validation/results/M-003_sql.csv', "2026-01,5,40", 'no cell_n column'),
+    @('validation/results/M-005_dax.csv', "[cut]`t[group]`t[value]`t[cell_n]`r`nmonth`t2026-01`t42`t42`r`n", ''),
+    @('validation/results/M-006_dax.csv', "[cut]`t[group]`t[value]`t[cell_n]`r`nclinic`tDogwood`t4`t4`r`n", 'group smaller'),
     @('validation/results/M-004_sql.csv', "Month;cell_n`n2026-01;<11", 'cell_n is not a number'),
     @('A.SemanticModel/definition/roles/R.tmdl', "role R`n`ttablePermission Staff = Staff[Email] = `"Jane Sample`"", 'fixed value in a security role'),
     @('A.SemanticModel/definition/roles/Ok.tmdl', "/// Uses `"Map`"`nrole Ok`n`ttablePermission Map = 'Map'[User] = USERPRINCIPALNAME()", ''),

@@ -1,0 +1,14 @@
+cut,group,value,cell_n
+total,all,1115,426
+month,2026-01,177,177
+month,2026-02,191,191
+month,2026-03,195,195
+month,2026-04,176,176
+month,2026-05,193,193
+month,2026-06,183,183
+clinic,Alder,365,143
+clinic,Birch,331,126
+clinic,Cedar,341,133
+clinic,Dogwood,78,24
+region,North,696,269
+region,South,419,157

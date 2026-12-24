@@ -1,0 +1,10 @@
+cut,group,value,cell_n
+total,all,248,192
+month,2026-01,42,42
+month,2026-02,36,36
+month,2026-03,45,45
+month,2026-04,44,44
+month,2026-05,51,51
+month,2026-06,30,30
+region,North,155,120
+region,South,93,72

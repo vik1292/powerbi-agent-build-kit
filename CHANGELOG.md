@@ -2,6 +2,10 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.4.3 - 2026-12-23
+- Added `pilot/`: a checklist, an invented dataset and the answers it should give
+- Corrected how to save DAX results: DAX query view has a Copy button, not a CSV export
+
 ## 0.4.2 - 2026-12-23
 - Simpler rule for small groups: if any group in a cut is too small, the query returns nothing for that cut, and the validator uses a coarser one. Queries no longer drop or merge small groups
 - Added matching SQL and DAX patterns to the validation guide. `cell_n` is counted with the metric's own filters

@@ -1,0 +1,10 @@
+cut,group,value,cell_n
+total,all,0.1820,192
+month,2026-01,0.1918,42
+month,2026-02,0.1586,36
+month,2026-03,0.1875,45
+month,2026-04,0.2000,44
+month,2026-05,0.2090,51
+month,2026-06,0.1408,30
+region,North,0.1821,120
+region,South,0.1816,72

@@ -1,9 +1,12 @@
 . (Join-Path $PSScriptRoot 'common.ps1')
 $p = New-Project
 function Commit { $script:output = @(git -C $p commit -q -m test 2>&1 | ForEach-Object { "$_" }); $script:code = $LASTEXITCODE }
+Copy-Item (Join-Path $kit 'pilot/project/*') $p -Recurse
+Set-Minimum $p '11'
+foreach ($f in Get-ChildItem (Join-Path $kit 'pilot/expected') -Filter *.csv) { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $p 'validation/results') }
 git -C $p add -A
 Commit
-Check 'clean first commit goes through' ($code -eq 0) $output
+Check 'first commit, with the pilot data and results, goes through' ($code -eq 0) $output
 
 Write-File $p 'notes.md' 'SSN 123-45-6789'
 git -C $p add notes.md

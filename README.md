@@ -7,6 +7,7 @@ Saved 2026-12-22. Contains no company data.
 | `SKILL.md`, `references/`, `scripts/`, `assets/` | The skill's source files |
 | `powerbi-agent-build.skill` | The skill, packaged to install or upload to Claude (generated) |
 | `project-template/` | A complete new project, guides included. Works without the skill (generated) |
+| `pilot/` | A checklist and invented data for a first try |
 | `build.py`, `tests/` | For changing the kit: regenerates the two generated items, and tests the scripts |
 
 ## What you need
@@ -61,6 +62,9 @@ It lists what's wrong and how to fix it, and changes nothing in the project. Run
 
 ## On a Mac
 Install PowerShell (`brew install powershell`) and change `powershell.exe` to `pwsh` in `.claude/settings.json`. In the install step, use `mkdir -p` and forward slashes. Power BI Desktop itself still needs Windows.
+
+## Try it first
+[`pilot/`](pilot/README.md) has a checklist, an invented dataset and the right answers, so you can test the kit on your own PC before using it for real work.
 
 ## Change the kit
 1. Edit the skill's source files. For project files, edit `assets/project/`, and for guides, `references/`. Never edit `project-template/`.

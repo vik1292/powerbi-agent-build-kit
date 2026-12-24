@@ -8,6 +8,7 @@ The agents can't query the model, so the validator writes the tests and the user
 2. Once the measures are built, it writes a DAX query for the same grain and filters. Save the pair as `validation/queries/<metric-id>.sql` and `.dax`.
 3. Both return aggregates only, in the same four columns: `cut`, `group`, `value` and `cell_n`. `cell_n` is the number of people behind the value, or behind the smaller of numerator and denominator for a ratio. Count it with the same filters as the metric, not over the whole table.
 4. The user runs the SQL at the source and the DAX in Desktop's DAX query view, against the same data at the same refresh time, and saves `validation/results/<metric-id>_sql.csv` and `_dax.csv`. The first line must hold the column names. In SQL Server Management Studio that is off by default: Tools > Options > Query Results > SQL Server > Results to Grid > Include column headers.
+   DAX query view has no CSV export. Select Copy, which copies the result with its headers, then run `Get-Clipboard | Set-Content validation\results\<metric-id>_dax.csv` in PowerShell. Don't paste into Excel first: it turns `2026-01` into a date. The file is separated by tabs, not commas, and that is fine.
    The leak scan reads `cell_n` and flags any group below the minimum.
 5. The validator compares them and adds a row to `validation/TEST_LOG.md`.
 

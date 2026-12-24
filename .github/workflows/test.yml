@@ -21,3 +21,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 build.py --check
+      - run: python3 pilot/make_data.py --check
