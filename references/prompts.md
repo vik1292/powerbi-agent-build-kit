@@ -26,7 +26,7 @@ In a new PowerShell window, in the project folder, start `claude --agent [role]`
 
 ## Check a role's work, in the main session
 
-> Task [T-000] was done by [role] in another session. Read `docs/handoffs/[T-000].md` and the diff. Check that only files that role may change were changed, using the table in `docs/guide/blocked-features.md`. Run the task's acceptance test, or tell me what I must run. Then run the leak scan, update `docs/TASKS.md` and `docs/STATUS.md`, and commit with the task ID. The handoff is a claim, not evidence.
+> Task [T-000] was done by [role] in another session. Read `docs/handoffs/[T-000].md` and the diff. Run `tools/check-role.ps1 [role]` to check that it changed only its own files. If it changed the model or report, run `tools/lint.ps1`. Run the task's acceptance test, or tell me what I must run. Then run the leak scan, update `docs/TASKS.md` and `docs/STATUS.md`, and commit with the task ID. The handoff is a claim, not evidence.
 
 ## Phases 0 and 6
 

@@ -16,7 +16,7 @@ The main session is the orchestrator. It alone edits `STATUS.md`, `TASKS.md` and
 
 1. Pick one task whose dependencies are done. Mark it `in progress`.
 2. Launch the agent for the phase. If you can't launch agents, don't do the agent's work yourself, even if the user only said "continue". Mark the task `in progress`, give the user the filled-in role prompt from `prompts.md` and the command to start that session, and stop. One session that builds and tests the same thing repeats its own mistakes. Give it the task ID, the files to read, the acceptance test and the handoff path. Run builders one at a time, because the report depends on the model.
-3. Check the result yourself: read the diff and the handoff, run the acceptance test, and pass anything under "Not tested" on to the user. An agent's claim that it finished is not evidence.
+3. Check the result yourself: read the diff and the handoff, run the acceptance test, and pass anything under "Not tested" on to the user. After any change to the model or report, run `tools/lint.ps1`: send errors back to the builder, and fix or explain each warning. If hooks are blocked, or the role ran in another session, also run `tools/check-role.ps1` with the role's name. An agent's claim that it finished is not evidence.
 4. Run `tools/leak-scan.ps1`. Resolve every finding before committing. Only the user can clear one, with `-Approve` in their own PowerShell window. The commit hook scans again; never use `--no-verify`.
 5. Update `TASKS.md` with the evidence and `STATUS.md` with the next action. Commit both with the work, using the task ID.
 
@@ -31,7 +31,7 @@ Don't start a phase until the user has approved the gate before it. Record who a
 | 0 Setup | main session | Repo, agents, templates | Compliance signs off in writing |
 | 1 Research | `pbi-researcher` | Requirements, metrics, source map; then the main session makes synthetic data to match | Business owner signs `METRICS.md` |
 | 2 Model | `pbi-validator` for SQL, then `pbi-model-builder` | Reconciliation SQL, TMDL | Opens and refreshes in Desktop |
-| 3 Validate model | `pbi-validator` | Reconciliation log | Every metric within tolerance |
+| 3 Validate model | `pbi-validator` | Model review, reconciliation log | No high findings open; every metric within tolerance |
 | 4 Report | `pbi-report-builder` | Page plan, then PBIR pages | User approves the page plan before anything is built, then reviews every page |
 | 5 Final validation | `pbi-validator` | Test log, security and speed checks | User acceptance passes |
 | 6 Release | main session | Runbook, release notes | User publishes; production totals reconcile |
@@ -45,7 +45,7 @@ If an approved metric changes later, reopen its gate: update `METRICS.md`, get a
 These are in the same folder. Read one when its moment comes, not all of them at the start.
 
 - `compliance.md`: setup questions, where PHI hides, release checks
-- `modeling.md`: before designing tables, writing measures or naming anything
+- `modeling.md`: before designing tables, writing measures or naming anything, and before the model review
 - `powerbi-files.md`: before editing TMDL or PBIR, or when Desktop won't open the project
 - `report-design.md`: before planning or building a report page, and when the user reviews one
 - `validation.md`: before writing reconciliation SQL, and before phases 3 and 5

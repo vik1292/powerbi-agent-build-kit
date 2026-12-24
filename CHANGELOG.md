@@ -2,6 +2,14 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.7.0 - 2026-12-24
+- `tools/lint.ps1` checks the model and report files before Desktop opens them: missing fields, broken references, skipped pages, overlaps, missing formats and metric IDs
+- If Microsoft's report validator 0.5.0 is installed, the linter runs its offline check too. It is optional
+- `tools/check-role.ps1` lists files a role changed outside its folders, for when hooks are blocked
+- The validator reviews the model, in `validation/MODEL_REVIEW.md`, before the user runs any query
+- `DECISIONS.md` records blocked features, and the doctor then names the fallback instead of a FIX
+- New projects have 21 tasks: the model review is T-011, and the later ones moved down by one
+
 ## 0.6.0 - 2026-12-24
 Rules adapted from the report skill in Microsoft's skills-for-fabric (MIT):
 - The report builder writes a page plan, `docs/PAGES.md`, and the user approves it before any page is built

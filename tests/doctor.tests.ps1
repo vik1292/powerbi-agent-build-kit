@@ -25,6 +25,18 @@ Check 'scope guard is tried' (Said '^OK .*scope guard') $output
 Check 'project is unchanged' ($state -eq ((git -C $p status --porcelain -uall) -join "`n"))
 Check 'planted value is not printed' (-not (Said '6789')) $output
 
+# Blocked features on record: the fallback instead of a FIX
+$decisions = [IO.File]::ReadAllText((Join-Path $p 'docs/DECISIONS.md'))
+$settings = [IO.File]::ReadAllText((Join-Path $p '.claude/settings.json'))
+Write-File $p 'docs/DECISIONS.md' $decisions.Replace('- Claude hooks:', '- Claude hooks: blocked').Replace('- Subagents:', '- Subagents: **blocked**')
+Write-File $p '.claude/settings.json' ($settings -replace '"command": "\w+(\.exe)?"', '"command": "no-such-shell"')
+Invoke-Script (Join-Path $p 'tools/doctor.ps1')
+Check 'blocked hooks name the fallback' ($code -eq 0 -and (Said '^NOTE .*hooks are blocked') -and (Said 'check-role\.ps1')) $output
+Check 'blocked subagents name the fallback' (Said '^NOTE .*subagents are blocked') $output
+Write-File $p 'docs/DECISIONS.md' $decisions.Replace('- Claude hooks:', '- Claude hooks: not blocked')
+Invoke-Script (Join-Path $p 'tools/doctor.ps1')
+Check 'allowed hooks are still checked' ($code -eq 1 -and (Said '^FIX .*no-such-shell')) $output
+
 # A broken setup
 $q = New-Project
 git -C $q config --unset core.hooksPath

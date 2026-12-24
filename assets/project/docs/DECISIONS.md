@@ -10,6 +10,12 @@ Add to the end. Never edit an old entry; add a new one that replaces it.
 5. Minimum cell size:
 6. Transcript retention:
 
+## Blocked features
+Write `allowed` or `blocked`, and change it when the answer changes. The doctor reads this.
+- Claude hooks:
+- Subagents:
+- Skills:
+
 ## Log
 | Date | Decision or gate | Why | Approved by |
 |---|---|---|---|

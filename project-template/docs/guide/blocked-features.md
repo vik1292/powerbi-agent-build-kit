@@ -16,14 +16,17 @@ Run `tools\doctor.ps1` first. It finds setup mistakes that look like a blocked f
 
 Some organizations allow only the plugins they provide. That can block the hooks and the skill here as well, so treat both as blocked.
 
-Record what is blocked in `docs/DECISIONS.md`, so that later sessions know.
+Record what is blocked under "Blocked features" in `docs/DECISIONS.md`, so that later sessions know and the doctor names the fallback.
 
 ## Without hooks
 
 The leak scan still runs on every commit, because Git runs it, not Claude. The rest is up to you:
 
 1. Start each session with the start prompt.
-2. After each agent finishes, run `git status` and compare the changed files with this table. Undo anything outside it before you commit.
+2. After each agent finishes, run the folder check with the name of its role. It lists files outside this table. Look at each one, and undo it unless the change is yours.
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\check-role.ps1 pbi-validator
+   ```
 3. Before you close a session, check that `docs/STATUS.md` names the right next action.
 
 | Role | May change |
@@ -31,7 +34,7 @@ The leak scan still runs on every commit, because Git runs it, not Claude. The r
 | `pbi-researcher` | `docs/REQUIREMENTS.md`, `docs/METRICS.md`, `docs/SOURCES.md` |
 | `pbi-model-builder` | The `.SemanticModel` folder |
 | `pbi-report-builder` | `docs/PAGES.md`, the `.Report` folder |
-| `pbi-validator` | `validation/queries/`, `validation/TEST_LOG.md` |
+| `pbi-validator` | `validation/queries/`, `validation/MODEL_REVIEW.md`, `validation/TEST_LOG.md` |
 | All four | Their own handoff in `docs/handoffs/` |
 
 Nobody but the user changes `validation/results/`, `validation/allowed-literals.txt` or `validation/reviewed-files.txt`.

@@ -49,3 +49,15 @@ Defaults for a new model. In an existing model, follow what is already there, un
 - Row-level security doesn't limit people who can edit the model, including workspace admins, members and contributors. Give readers Viewer access.
 - Hiding a table or column isn't security. Anyone with access to the model can still query it.
 - Filter on a dimension or a mapping table, never on a person's name.
+
+## Review a model
+
+The validator does this before the user runs any query, because every later fix means running them all again. Read the TMDL, `docs/METRICS.md` and `docs/SOURCES.md`. `tools/lint.ps1` already checks names, formats and references, so look for what it can't judge:
+
+1. **Correctness (high).** Does each measure match its definition: what is counted, included, excluded, and which date? Is a rate, a balance or a mix of units being summed? Is a rate blank where it should be 0?
+2. **Exposure (high).** Is there a column about a person that no metric or test needs? Does a role let a user with no match see everything?
+3. **Design (medium).** Is one row of each fact table what its description says? Are there two paths between the same tables, or a two-way filter? Does the date table cover the facts?
+4. **Size (low to medium).** Are there columns nobody uses, or dates with a time that nobody needs?
+5. **Use (low).** Would a reader pick the right measure from its name and description?
+
+Name the object in each finding: "some columns" can't be fixed. The builder makes the fixes that the user approves. The validator doesn't change the model.

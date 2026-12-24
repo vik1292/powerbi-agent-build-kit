@@ -72,3 +72,19 @@ Mistakes that load without a clear error:
 - **Titles and formatting.** `visualContainerObjects` goes inside `visual`, next to `objects`. Text values keep their inner quotes: `"'No-shows'"`.
 - **Outdated types.** Don't create `multiRowCard`, `map` or `filledMap`. Don't add custom visuals.
 - **Editing JSON.** Change it with the edit tool. PowerShell's `ConvertTo-Json` cuts off deep levels, and search-and-replace scripts break the nesting.
+
+## Check the files before opening Desktop
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\lint.ps1
+```
+
+It finds what Desktop reports badly or not at all: fields that aren't in the model, broken references, pages that would be skipped, overlaps, and measures without a format or metric ID. An `ERROR` has to be fixed. A `WARN` breaks a rule of this project: fix it, or say why it is right. No findings doesn't mean the page looks right or the numbers are right.
+
+**Optional:** Microsoft's report validator also catches fields in the wrong slot and unknown visual types. It needs Node.js 20 or later, and your IT team may have to approve it. It is a public preview, so use the version this kit was tested with:
+
+```powershell
+npm install -g --ignore-scripts @microsoft/powerbi-report-authoring-cli@0.5.0
+```
+
+`lint.ps1` then runs its offline check by itself. Claude may not run the tool directly, because its other commands can go online or control Desktop.

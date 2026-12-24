@@ -7,7 +7,7 @@ $allowed = @{
     'pbi-researcher'     = '^docs/(REQUIREMENTS|METRICS|SOURCES)\.md$'
     'pbi-model-builder'  = '^[^/]+\.SemanticModel/'
     'pbi-report-builder' = '^([^/]+\.Report/|docs/PAGES\.md$)'
-    'pbi-validator'      = '^validation/(queries/|TEST_LOG\.md$)'
+    'pbi-validator'      = '^validation/(queries/|(TEST_LOG|MODEL_REVIEW)\.md$)'
 }
 $agent = [string]$in.agent_type
 if (-not $allowed.ContainsKey($agent)) { exit 0 }

@@ -11,7 +11,7 @@ Power BI project built by subagents. The repo is the shared memory: if it isn't 
 ## Session protocol
 1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`, then `docs/guide/workflow.md`.
 2. Do one task, using the agent for its phase. If you can't launch that agent, never do its work in this session: give the user the role prompt from `docs/guide/prompts.md` and stop. If hooks or scripts are blocked, follow `docs/guide/blocked-features.md`.
-3. Check the diff and run the task's acceptance test.
+3. Check the diff and run the task's acceptance test. After any change to the model or report, run `tools/lint.ps1`.
 4. Run `tools/leak-scan.ps1`. Only the user clears a finding. The commit hook runs it again; never bypass it.
 5. Update `docs/TASKS.md` and `docs/STATUS.md`, then commit with the task ID.
 
@@ -27,7 +27,7 @@ Don't start a phase until the user has approved the gate before it. Record appro
 - `docs/REQUIREMENTS.md`: audience, questions, pages
 - `docs/PAGES.md`: approved plan for each report page
 - `*.SemanticModel/`: TMDL. `*.Report/`: PBIR JSON.
-- `validation/`: queries, aggregate results, test log
+- `validation/`: model review, queries, aggregate results, test log
 
 ## Files
 - UTF-8 without BOM. TMDL is indented with tabs.

@@ -47,5 +47,5 @@ foreach ($line in [IO.File]::ReadAllLines((Join-Path $kit 'assets/project/docs/T
     foreach ($need in [regex]::Matches($cells[5], 'T-\d+')) { Check "$($cells[1]) needs $need" ($seen -contains $need.Value) }
     $seen += $cells[1]
 }
-Check 'tasks were read' ($seen.Count -eq 20)
+Check 'tasks were read' ($seen.Count -eq 21)
 Complete-Tests $p

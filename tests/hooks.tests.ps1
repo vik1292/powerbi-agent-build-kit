@@ -10,6 +10,7 @@ foreach ($c in @(
     @('pbi-model-builder', 'A.SemanticModel/../docs/METRICS.md', 2),
     @('pbi-report-builder', 'docs/handoffs/T-015.md', 0),
     @('pbi-report-builder', 'docs/PAGES.md', 0),
+    @('pbi-validator', 'validation/MODEL_REVIEW.md', 0),
     @('pbi-report-builder', 'docs/PAGES.md.txt', 2),
     @('pbi-model-builder', 'docs/PAGES.md', 2),
     @('', 'docs/STATUS.md', 0)

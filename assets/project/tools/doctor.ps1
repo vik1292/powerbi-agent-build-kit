@@ -98,6 +98,10 @@ function Test-LeakScan {
 if ($git) { Test-Section 'leak scan' { Test-LeakScan } }
 
 # --- Claude Code
+$decisions = ''
+$decisionsFile = Join-Path (Join-Path $root 'docs') 'DECISIONS.md'
+if (Test-Path -LiteralPath $decisionsFile) { $decisions = [IO.File]::ReadAllText($decisionsFile) }
+function Test-Blocked([string]$feature) { return $decisions -match "(?im)^\W*${feature}:\W*blocked\b" }
 Test-Section 'Claude Code' {
     if (Get-Command claude -ErrorAction SilentlyContinue) {
         $version = "$(claude --version 2>$null | Select-Object -First 1)"
@@ -109,6 +113,7 @@ Test-Section 'Claude hooks' {
     $file = Join-Path (Join-Path $root '.claude') 'settings.json'
     if (-not (Test-Path -LiteralPath $file)) { Show 'FIX' '.claude/settings.json is missing' 'Copy the .claude folder again from the kit. It is hidden by default.'; return }
     try { $settings = [IO.File]::ReadAllText($file) | ConvertFrom-Json } catch { Show 'FIX' '.claude/settings.json is not valid JSON, so its rules and hooks may be ignored' 'Correct it, or copy it again from the kit.'; return }
+    if (Test-Blocked 'Claude hooks') { Show 'NOTE' 'Your records say Claude hooks are blocked, so they were not checked' 'After each role, run tools\check-role.ps1 with the name of the role. See "Without hooks" in docs/guide/blocked-features.md.'; return }
     $bad = $false
     foreach ($hookName in 'SessionStart', 'PreToolUse', 'Stop') {
         $commands = @($settings.hooks.$hookName | ForEach-Object { $_.hooks } | Where-Object { $_ })
@@ -127,6 +132,16 @@ Test-Section 'Claude hooks' {
     $null = $request | & $shell -NoProfile -ExecutionPolicy Bypass -File $guard 2>&1
     if ($LASTEXITCODE -eq 2) { Show 'OK' 'The Claude hooks are in place, and the scope guard blocks an agent outside its folder' }
     else { Show 'FIX' 'The scope guard did not block an agent outside its folder' 'Copy .claude/hooks again from the kit.' }
+}
+
+if (Test-Blocked 'Subagents') { Show 'NOTE' 'Your records say subagents are blocked' 'Run each role in its own session. See "Without subagents" in docs/guide/blocked-features.md.' }
+Test-Section 'report validator' {
+    # Optional, so a missing one is not worth a line. lint.ps1 holds the tested version.
+    if (-not (Get-Command powerbi-report-author -ErrorAction SilentlyContinue)) { return }
+    $tested = [regex]::Match([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'lint.ps1')), "testedValidator = '([^']+)'").Groups[1].Value
+    $version = "$(powerbi-report-author --version 2>$null | Select-Object -First 1)".Trim()
+    if ($version -eq $tested) { Show 'OK' "Microsoft's report validator $version is installed, and lint.ps1 uses it" }
+    else { Show 'NOTE' "Microsoft's report validator is version '$version', but this kit was tested with $tested, so lint.ps1 skips it" }
 }
 
 # --- Project files
