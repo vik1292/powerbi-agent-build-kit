@@ -20,12 +20,16 @@ This is a working checklist, not legal advice. The company's compliance team dec
 | `.pbi/cache.abf` | Local copy of the model's data | Synthetic data in development; ignored by Git; read denied |
 | `visual.json`, `bookmarks.json` | Filter and slicer selections save literal values | Clear selections before saving; leak scan |
 | TMDL "Enter data" tables | Rows are stored in the file, encoded | Leak scan flags them |
-| Role definitions | Filters can name a person | Use a mapping table |
-| Test results | Small groups can identify someone | Minimum cell size |
+| Role definitions | Filters can name a person | Use a mapping table; leak scan flags fixed values |
+| Test results | Small groups can identify someone | Minimum cell size; leak scan checks the `cell_n` column |
 | Screenshots | They show whatever is on screen | Synthetic data only |
 | Prompts and transcripts | Anything pasted is stored | Don't paste rows |
 
 The deny rules in `.claude/settings.json` are a backup. They cover Claude's file tools and the shell commands it recognizes, not every program. The real control is that PHI is never in the project folder.
+
+## What the leak scan can't see
+
+It runs before every commit once `core.hooksPath` is set. It matches patterns, so it misses names in free text, filter numbers under five digits, and identifying columns with unusual names. `git commit --no-verify` skips it. Only the user clears a finding, with `tools/leak-scan.ps1 -Approve <file>`; the approval ends when the file changes.
 
 ## Before release
 

@@ -22,9 +22,14 @@ def files_in(folder):
 
 def template_name(rel):
     """Same renames as scripts/scaffold.ps1."""
-    if rel == "gitignore.txt":
-        return ".gitignore"
-    return "." + rel if rel.startswith("claude/") else rel
+    if rel in ("gitignore.txt", "gitattributes.txt"):
+        return "." + rel[:-4]
+    return "." + rel if rel.startswith(("claude/", "githooks/")) else rel
+
+
+def is_script(name):
+    """Git on a Mac only runs a hook that is marked executable."""
+    return name.endswith("githooks/pre-commit")
 
 
 def wanted_template():
@@ -76,12 +81,14 @@ def main():
             path = TEMPLATE / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
+            if is_script(name):
+                path.chmod(0o755)
     if stale_package:
         with zipfile.ZipFile(PACKAGE, "w") as z:
             for name, data in package.items():
                 info = zipfile.ZipInfo(name)  # fixed date, so rebuilds don't differ
                 info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = 0o644 << 16
+                info.external_attr = (0o755 if is_script(name) else 0o644) << 16
                 z.writestr(info, data)
     print(f"Template: {len(template)} files. Package: {len(package)} files. Updated: {len(stale) - len(extra)}.")
     if extra:

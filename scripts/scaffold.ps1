@@ -7,12 +7,13 @@ $Target = (Resolve-Path $Target).Path
 $made = 0; $skipped = @()
 foreach ($f in Get-ChildItem -Path $src -Recurse -File -Force) {
     $rel = $f.FullName.Substring($src.Length + 1) -replace '\\', '/'
-    $rel = $rel -replace '^claude/', '.claude/' -replace '^gitignore\.txt$', '.gitignore'
+    $rel = $rel -replace '^claude/', '.claude/' -replace '^githooks/', '.githooks/' -replace '^(gitignore|gitattributes)\.txt$', '.$1'
     $dst = Join-Path $Target $rel
     if (Test-Path $dst) { $skipped += $rel; continue }
     $dir = Split-Path $dst -Parent
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
-    Copy-Item $f.FullName $dst
+    Copy-Item -LiteralPath $f.FullName -Destination $dst
+    if ($rel -eq '.githooks/pre-commit' -and $env:OS -ne 'Windows_NT') { chmod +x $dst }
     $made++
 }
 Write-Output "Created $made files in $Target"

@@ -1,2 +1,2 @@
-# Filter values reviewed and confirmed not to be PHI, one per line.
+# Values reviewed and confirmed not to be PHI, one per line, such as a filter value or a table owner's work email.
 # The leak scan ignores these. Only the user adds lines.

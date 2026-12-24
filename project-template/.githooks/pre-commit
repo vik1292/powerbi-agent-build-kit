@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops a commit when the leak scan finds something or can't run. Git for Windows runs this with its own sh.
+if command -v powershell.exe >/dev/null 2>&1; then ps=powershell.exe
+elif command -v pwsh >/dev/null 2>&1; then ps=pwsh
+else echo "Commit stopped: PowerShell wasn't found, so the leak scan can't run." >&2; exit 1
+fi
+"$ps" -NoProfile -ExecutionPolicy Bypass -File tools/leak-scan.ps1 -Staged >&2 || {
+  echo "Commit stopped by the leak scan. Nothing was committed." >&2
+  exit 1
+}

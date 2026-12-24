@@ -1,11 +1,23 @@
 # With Claude chat only
 
-The same documents work, but the user does the orchestration by hand and nothing is enforced.
+This covers Claude in the browser or desktop app, without Claude Code. The same documents work, but the user moves files by hand, and subagents, hooks and deny rules don't run. The commit hook still does, because Git runs it.
 
-1. Confirm that chat is approved for this work. The PHI rule doesn't change.
-2. Run each role as its own chat. Paste the body of the matching file from `assets/project/claude/agents/` as the first message.
-3. Attach `CLAUDE.md`, `STATUS.md`, the task row and only the files that task needs.
-4. Ask for complete files back, not fragments. Save them into the project and open it in Desktop.
-5. End each chat by asking for the handoff note and updated `STATUS.md`. Save and commit both.
+## Set up on Windows
 
-Keep the validator's chat separate from the builder's, so it can't see the DAX before writing its SQL.
+1. Confirm that chat is approved for this work. The PHI rule doesn't change: anything uploaded to a chat leaves the computer.
+2. Copy the contents of `project-template` into a new folder that isn't synced by OneDrive. In File Explorer, turn on View > Show > Hidden items first. If the user only has the skill, give them the files in `assets/project/` as a download, renamed as `scripts/scaffold.ps1` does.
+3. In PowerShell, in that folder:
+   ```
+   git init
+   git config core.hooksPath .githooks
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\leak-scan.ps1
+   ```
+
+## Work
+
+1. Run each role as its own chat. Paste the body of the matching file from the project's `.claude/agents/` as the first message.
+2. Run the leak scan before attaching anything. Attach `CLAUDE.md`, `STATUS.md`, the task row and only the files that task needs.
+3. Ask for complete files back, not fragments. Save them into the project and open it in Desktop.
+4. End each chat by asking for the handoff note and updated `STATUS.md`. Save and commit both. The leak scan runs on every commit.
+
+Keep the validator's chat separate from the builder's, and don't attach TMDL when asking for SQL, so it can't copy the DAX.

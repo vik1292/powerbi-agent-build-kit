@@ -7,7 +7,12 @@
       "Read(**/.pbi/**)",
       "Read(*.abf)",
       "Read(*.pbix)",
-      "Read(restricted/**)"
+      "Read(restricted/**)",
+      "Edit(validation/results/**)",
+      "Edit(validation/allowed-literals.txt)",
+      "Edit(validation/reviewed-files.txt)",
+      "Bash(git commit *--no-verify*)",
+      "PowerShell(git commit *--no-verify*)"
     ],
     "ask": [
       "WebSearch",

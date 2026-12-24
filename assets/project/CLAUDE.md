@@ -12,7 +12,7 @@ Power BI project built by subagents. The repo is the shared memory: if it isn't 
 1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`.
 2. Do one task, using the agent for its phase.
 3. Check the diff and run the task's acceptance test.
-4. Run `tools/leak-scan.ps1`.
+4. Run `tools/leak-scan.ps1`. Only the user clears a finding. The commit hook runs it again; never bypass it.
 5. Update `docs/TASKS.md` and `docs/STATUS.md`, then commit with the task ID.
 
 Only the main session edits STATUS, TASKS and DECISIONS. Agents write a handoff in `docs/handoffs/`.

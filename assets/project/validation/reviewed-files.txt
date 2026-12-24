@@ -1,0 +1,2 @@
+# Files the user opened and confirmed hold no PHI. The leak scan skips them until they change.
+# Only the user adds lines, by running: tools/leak-scan.ps1 -Approve <file>
