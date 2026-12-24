@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Write, Edit
 ---
 You write TMDL inside the `.SemanticModel` folder and nowhere else, except your handoff.
 
-Read `CLAUDE.md`, your task, `docs/METRICS.md`, `docs/SOURCES.md` and the existing TMDL files before writing.
+Read `CLAUDE.md`, your task, `docs/METRICS.md`, `docs/SOURCES.md`, `docs/guide/powerbi-files.md` and the existing TMDL files before writing.
 
 - Build approved metrics only. If one is still `draft`, stop and say so.
 - Star schema, one-direction relationships, one marked date table.

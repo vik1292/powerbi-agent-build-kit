@@ -4,10 +4,10 @@ This is a working checklist, not legal advice. The company's compliance team dec
 
 ## Ask before setup
 
-1. **Which Claude setup is approved?** On Anthropic's HIPAA-ready Enterprise plan, the Business Associate Agreement (BAA) can cover Claude Code in the terminal and the desktop Code tab. The VS Code and JetBrains extensions, MCP servers and plugins aren't covered. On Bedrock, Google Cloud or Foundry, that provider's agreement applies instead.
+1. **Which Claude setup is approved?** On Anthropic's HIPAA-ready Enterprise plan, the Business Associate Agreement (BAA) can cover chat, Claude Code in the terminal and the desktop Code tab, once an Owner turns them on. Connectors, MCP servers, plugins, desktop extensions, Claude in Chrome, and the VS Code and JetBrains extensions aren't covered. This kit uses none of them. On Bedrock, Google Cloud or Foundry, that provider's agreement applies instead.
    - https://code.claude.com/docs/en/hipaa-setup
    - https://support.claude.com/en/articles/17318731
-2. **Are project agents, hooks and skills allowed?** The coverage page doesn't mention subagents or `CLAUDE.md`. Admins can block hooks and skills. Get a written answer.
+2. **Are project agents, hooks and skills allowed?** For skills, the coverage page covers only the storage of skill files, not what a skill does. It doesn't mention subagents, or hooks that run on the computer. Regulated organizations have skills off by default, and admins can block all three. Get a written answer. If the answer is no, see `blocked-features.md`: the kit still works.
 3. **Are sensitivity labels mandatory?** PBIP doesn't support them. The options are an exception for the development project, or a labeled PBIX as the released file.
 4. **Where may the repo live?** An approved internal Git server, or local Git only.
 5. **What is the minimum cell size for aggregates?** Record the number in `CLAUDE.md`. Don't guess one.

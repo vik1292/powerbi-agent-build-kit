@@ -9,8 +9,8 @@ Power BI project built by subagents. The repo is the shared memory: if it isn't 
 - The user runs all queries against real data.
 
 ## Session protocol
-1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`.
-2. Do one task, using the agent for its phase.
+1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`, then `docs/guide/workflow.md`.
+2. Do one task, using the agent for its phase. If agents, hooks or scripts are blocked, follow `docs/guide/blocked-features.md`.
 3. Check the diff and run the task's acceptance test.
 4. Run `tools/leak-scan.ps1`. Only the user clears a finding. The commit hook runs it again; never bypass it.
 5. Update `docs/TASKS.md` and `docs/STATUS.md`, then commit with the task ID.
@@ -21,6 +21,7 @@ Only the main session edits STATUS, TASKS and DECISIONS. Agents write a handoff 
 Don't start a phase until the user has approved the gate before it. Record approvals in `docs/DECISIONS.md`.
 
 ## Where things are
+- `docs/guide/`: how to work here. `workflow.md` lists the other guides and when to read each; don't read them all at the start.
 - `docs/METRICS.md`: approved definitions. The only source for what a number means.
 - `docs/SOURCES.md`: tables, columns and mapping
 - `docs/REQUIREMENTS.md`: audience, questions, pages

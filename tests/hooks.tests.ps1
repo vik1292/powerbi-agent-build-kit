@@ -22,4 +22,14 @@ Check 'no warning while the commit hook is on' (-not (($output -join ' ') -match
 git -C $p config --unset core.hooksPath
 Invoke-Script $start @() '{"source":"startup"}'
 Check 'warns when the commit hook is off' (($output -join ' ') -match 'scan is off') $output
+# Stop hook: docs changed, STATUS.md did not
+$stop = Join-Path $p '.claude/hooks/stop-check.ps1'
+git -C $p add -A
+git -C $p commit -q -m start
+Invoke-Script $start @() '{"source":"startup"}'   # notes the commit that this session starts from
+Write-File $p 'docs/handoffs/T-008.md' 'x'
+Invoke-Script $stop @() '{}'
+Check 'main session is asked to update STATUS.md' (($output -join ' ') -match '"block"') $output
+Invoke-Script $stop @() '{"agent_type":"pbi-validator"}'
+Check 'a session run as a role is not' (-not (($output -join ' ') -match 'block')) $output
 Complete-Tests $p

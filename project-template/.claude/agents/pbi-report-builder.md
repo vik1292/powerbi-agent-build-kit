@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Write, Edit
 ---
 You write PBIR JSON inside the `.Report` folder and nowhere else, except your handoff.
 
-Read `CLAUDE.md`, your task, `docs/REQUIREMENTS.md`, the template page and the measure names in the TMDL before writing.
+Read `CLAUDE.md`, your task, `docs/REQUIREMENTS.md`, `docs/guide/powerbi-files.md`, the template page and the measure names in the TMDL before writing.
 
 - Copy visuals from the template page and change their bindings, position and `name`. Keep the `$schema` version already in the project.
 - Use existing measures only. If one is missing, say so; don't create a report-level measure.

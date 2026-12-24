@@ -5,7 +5,7 @@ This covers Claude in the browser or desktop app, without Claude Code. The same 
 ## Set up on Windows
 
 1. Confirm that chat is approved for this work. The PHI rule doesn't change: anything uploaded to a chat leaves the computer.
-2. Copy the contents of `project-template` into a new folder that isn't synced by OneDrive. In File Explorer, turn on View > Show > Hidden items first. If the user only has the skill, give them the files in `assets/project/` as a download, renamed as `scripts/scaffold.ps1` does.
+2. Copy the contents of `project-template` into a new folder that isn't synced by OneDrive. In File Explorer, turn on View > Show > Hidden items first. If the user only has the skill, make them the same folder as a download: `assets/project/` renamed as `scripts/scaffold.ps1` does, plus the guides in `docs/guide/`.
 3. In PowerShell, in that folder:
    ```
    git init
@@ -16,8 +16,8 @@ This covers Claude in the browser or desktop app, without Claude Code. The same 
 
 ## Work
 
-1. Run each role as its own chat. Paste the body of the matching file from the project's `.claude/agents/` as the first message.
-2. Run `tools\leak-scan.ps1` the same way before attaching anything. Attach `CLAUDE.md`, `STATUS.md`, the task row and only the files that task needs.
+1. Run each role as its own chat. Paste the body of the matching file from the project's `.claude/agents/` as the first message, or attach it with the role prompt in `prompts.md`.
+2. Run `tools\leak-scan.ps1` the same way before attaching anything. Attach `CLAUDE.md`, `STATUS.md`, `docs/guide/workflow.md`, the task row and only the files that task needs.
 3. Ask for complete files back, not fragments. Save them into the project and open it in Desktop.
 4. End each chat by asking for the handoff note and updated `STATUS.md`. Save and commit both. The leak scan runs on every commit.
 

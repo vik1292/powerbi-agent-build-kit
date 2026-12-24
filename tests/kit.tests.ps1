@@ -9,6 +9,27 @@ Check 'scaffold never overwrites' ([IO.File]::ReadAllText((Join-Path $p 'CLAUDE.
 $settings = [IO.File]::ReadAllText((Join-Path $p '.claude/settings.json')) | ConvertFrom-Json
 Check 'result files are protected' ($settings.permissions.deny -contains 'Edit(validation/results/**)')
 
+# A project made without the skill has every guide, and every file that a project document names exists.
+$guides = @(Get-ChildItem (Join-Path $kit 'references') -Filter *.md | ForEach-Object { $_.Name })
+foreach ($g in $guides) {
+    Check "scaffold copies guide $g" (Test-Path -LiteralPath (Join-Path $p "docs/guide/$g"))
+    Check "workflow.md lists $g" ($g -eq 'workflow.md' -or [IO.File]::ReadAllText((Join-Path $kit 'references/workflow.md')).Contains("``$g``"))
+}
+$made = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } | ForEach-Object { $_.FullName.Substring($p.Length + 1) -replace '\\', '/' })
+$template = Join-Path $kit 'project-template'
+$copied = @(Get-ChildItem -LiteralPath $template -Recurse -File -Force | Where-Object { $_.Name -ne '.DS_Store' } | ForEach-Object { $_.FullName.Substring($template.Length + 1) -replace '\\', '/' })
+Check 'scaffold and project-template make the same files' (-not (Compare-Object $made $copied)) (Compare-Object $made $copied | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" })
+foreach ($doc in $copied | Where-Object { $_ -like '*.md' }) {
+    $text = [IO.File]::ReadAllText((Join-Path $template $doc))
+    foreach ($m in [regex]::Matches($text, '`([\w./\\-]+\.(md|ps1|txt))`')) {
+        $name = $m.Groups[1].Value -replace '\\', '/'
+        $found = @($copied | Where-Object { $_ -eq $name -or $_ -like "*/$name" }).Count -gt 0
+        if ($name -eq 'scripts/scaffold.ps1') { $found = $true }   # chat-only.md names it as part of the skill
+        Check "$doc names $name" $found
+    }
+}
+foreach ($m in [regex]::Matches([IO.File]::ReadAllText((Join-Path $kit 'SKILL.md')), 'references/[\w-]+\.md')) { Check "SKILL.md names $($m.Value)" (Test-Path (Join-Path $kit $m.Value)) }
+
 # Windows PowerShell 5.1 misreads non-ASCII characters in a script saved without a byte order mark.
 foreach ($f in Get-ChildItem (Join-Path $kit 'assets'), (Join-Path $kit 'scripts'), $PSScriptRoot -Recurse -Filter *.ps1) {
     Check "$($f.Name) is plain ASCII" (-not ([IO.File]::ReadAllText($f.FullName) -match '[^\x00-\x7F]'))

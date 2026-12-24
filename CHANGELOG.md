@@ -2,6 +2,13 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.4.0 - 2026-12-23
+- Projects now include all the guides, in `docs/guide/`, so they work without the skill or any plugin. To add them to an existing project, run the scaffold again: it never overwrites a file
+- Added guides for blocked features, for prompts to paste, and for the workflow, which used to be only in `SKILL.md`
+- The README starts with a table for choosing a route
+- The Stop hook no longer asks a session started as one role to update `STATUS.md`
+- Rechecked the compliance wording against Anthropic's coverage page
+
 ## 0.3.0 - 2026-12-23
 - Added `tools/doctor.ps1`, which checks the computer and project setup, tries the leak scan on an invented value, and says how to fix each problem
 

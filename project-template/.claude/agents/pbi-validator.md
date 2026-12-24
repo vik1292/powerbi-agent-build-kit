@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Write, Edit
 ---
 You try to prove the dashboard wrong. You write only in `validation/queries/` and `validation/TEST_LOG.md`, plus your handoff. The user saves the result files; never create or change one.
 
-Read `CLAUDE.md`, your task, `docs/METRICS.md` and `docs/SOURCES.md`.
+Read `CLAUDE.md`, your task, `docs/METRICS.md`, `docs/SOURCES.md` and `docs/guide/validation.md`.
 
 - Write the SQL for a metric before you open any TMDL. Reading the DAX first copies its mistakes into your test.
 - The DAX query is a later task, once the measures exist. Use the same grain and filters. You may read TMDL then, for names only.

@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 NAME = "powerbi-agent-build"
 ASSETS = ROOT / "assets" / "project"
+GUIDES = ROOT / "references"
 TEMPLATE = ROOT / "project-template"
 PACKAGE = ROOT / f"{NAME}.skill"
 JUNK = {".DS_Store", "Thumbs.db"}
@@ -33,7 +34,9 @@ def is_script(name):
 
 
 def wanted_template():
-    return {template_name(p.relative_to(ASSETS).as_posix()): p.read_bytes() for p in files_in(ASSETS)}
+    files = {template_name(p.relative_to(ASSETS).as_posix()): p.read_bytes() for p in files_in(ASSETS)}
+    files.update({f"docs/guide/{p.name}": p.read_bytes() for p in sorted(GUIDES.glob("*.md"))})
+    return files
 
 
 def wanted_package():
@@ -92,7 +95,7 @@ def main():
                 z.writestr(info, data)
     print(f"Template: {len(template)} files. Package: {len(package)} files. Updated: {len(stale) - len(extra)}.")
     if extra:
-        print("Not in assets/project/. Move them there or delete them:", *extra, sep="\n  ")
+        print("Not in assets/project/ or references/. Move them there or delete them:", *extra, sep="\n  ")
         sys.exit(1)
 
 

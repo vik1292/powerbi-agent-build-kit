@@ -2,6 +2,8 @@
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 try { $in = [Console]::In.ReadToEnd() | ConvertFrom-Json } catch { exit 0 }
 if ($in.stop_hook_active) { exit 0 }
+# A session started as one role (claude --agent pbi-...) must leave STATUS.md to the main session.
+if ([string]$in.agent_type -like 'pbi-*') { exit 0 }
 Set-Location $root
 $gitDir = git rev-parse --absolute-git-dir 2>$null
 if (-not $gitDir) { exit 0 }
