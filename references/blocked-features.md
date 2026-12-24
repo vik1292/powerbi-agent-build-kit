@@ -9,7 +9,7 @@ Run `tools\doctor.ps1` first. It finds setup mistakes that look like a blocked f
 | Plugins, connectors, MCP servers | - | Nothing. The project doesn't use them | None |
 | Skills | Claude doesn't know "set up the Power BI agent build" | Use the setup and start prompts in `prompts.md` | None |
 | Claude's hooks | No project status at the start of a session; `/hooks` is empty | See "Without hooks" | Folder limits and the STATUS reminder |
-| Subagents | `/agents` doesn't list the four `pbi-` agents, or Claude says it can't start one | See "Without subagents" | Some separation between roles |
+| Subagents | Claude says it can't start an agent, or hands you a role prompt instead. `/agents` can still list them | See "Without subagents" | Some separation between roles |
 | Project instructions (`CLAUDE.md`) | Claude doesn't know the data rule when asked | Paste the start prompt in every session | Rules last only as long as you paste them |
 | Claude Code | - | Follow `chat-only.md` | Folder limits, deny rules and the STATUS reminder |
 | PowerShell scripts | The doctor or a commit fails with a message about script policy | See "Without PowerShell scripts" | The leak scan, so stop committing |
@@ -40,9 +40,9 @@ Nobody but the user changes `validation/results/`, `validation/allowed-literals.
 
 Run each role in its own session, one at a time.
 
-1. In a normal session, the main one, pick the task and mark it `in progress`.
-2. Start the role in a new PowerShell window, in the project folder: `claude --agent pbi-validator`. The folder limits still apply if hooks are allowed. Give it the role prompt in `prompts.md`.
-3. If that is refused, start `claude` as usual and use the same prompt. The folder limits don't apply then, so check the changed files as in "Without hooks".
+1. In a normal session, the main one, say "continue". Claude picks the task, marks it `in progress` and gives you the role prompt. If it starts doing the role's work itself, stop it.
+2. Start the role in a new PowerShell window, in the project folder: `claude --agent pbi-validator`. The folder limits still apply if hooks are allowed. Paste the role prompt.
+3. If that is refused, start `claude` as usual and use the same prompt. The tool and folder limits don't apply then, so check the changed files as in "Without hooks".
 4. Close the role's session. Back in the main one, use the check prompt.
 
 Always start the validator in a new session. If it has seen the DAX, it tends to copy the same mistake into its SQL.

@@ -6,7 +6,7 @@ How to resume the project, run a task and pass each gate.
 
 1. Read `docs/STATUS.md`, then the task it names in `docs/TASKS.md`, then the last handoff.
 2. Check that the files agree with the repo (`git status`, recent commits). If they disagree, trust the repo, fix the docs first and say what was wrong.
-3. State the next action in one sentence and start it. Don't ask what to do when STATUS already says.
+3. State the next action in one sentence and start it. For an agent's task, starting it means launching the agent, not doing the work here. Don't ask what to do when STATUS already says.
 4. If hooks or commits misbehave, or this is a new clone, run `tools/doctor.ps1` first.
 5. If the next action is a user gate, say exactly what the user must do and stop there.
 
@@ -15,7 +15,7 @@ How to resume the project, run a task and pass each gate.
 The main session is the orchestrator. It alone edits `STATUS.md`, `TASKS.md` and `DECISIONS.md`, so two agents can't overwrite each other's record of progress.
 
 1. Pick one task whose dependencies are done. Mark it `in progress`.
-2. Launch the agent for the phase. If subagents are blocked, use the role prompts in `prompts.md` instead. Give it the task ID, the files to read, the acceptance test and the handoff path. Run builders one at a time, because the report depends on the model.
+2. Launch the agent for the phase. If you can't launch agents, don't do the agent's work yourself, even if the user only said "continue". Mark the task `in progress`, give the user the filled-in role prompt from `prompts.md` and the command to start that session, and stop. One session that builds and tests the same thing repeats its own mistakes. Give it the task ID, the files to read, the acceptance test and the handoff path. Run builders one at a time, because the report depends on the model.
 3. Check the result yourself: read the diff and the handoff, and run the acceptance test. An agent's claim that it finished is not evidence.
 4. Run `tools/leak-scan.ps1`. Resolve every finding before committing. Only the user can clear one, with `-Approve` in their own PowerShell window. The commit hook scans again; never use `--no-verify`.
 5. Update `TASKS.md` with the evidence and `STATUS.md` with the next action. Commit both with the work, using the task ID.

@@ -8,7 +8,7 @@ For when Claude doesn't pick up the project by itself, or can't start an agent. 
 
 ## Start or resume a session
 
-> Read `CLAUDE.md` and follow it for this whole session. Then read `docs/STATUS.md`, the task it names in `docs/TASKS.md`, and `docs/guide/workflow.md`. Tell me the next action in one sentence and start it.
+> Read `CLAUDE.md` and follow it for this whole session. Then read `docs/STATUS.md`, the task it names in `docs/TASKS.md`, and `docs/guide/workflow.md`. Tell me the next action in one sentence and start it. If it belongs to an agent and you can't launch agents, don't do that work yourself: mark the task in progress, give me the filled-in role prompt from `docs/guide/prompts.md`, and stop.
 
 ## Run a role in its own session
 
@@ -20,7 +20,9 @@ For when Claude doesn't pick up the project by itself, or can't start an agent. 
 | 3 and 5 Validation | `pbi-validator` |
 | 4 Report | `pbi-report-builder` |
 
-> Read `CLAUDE.md`, then `.claude/agents/[role].md`. For this whole session you are that role, and its rules apply to you. Do task [T-000] from `docs/TASKS.md` and nothing else. Change only the files that role may change. Don't edit STATUS, TASKS or DECISIONS, and don't commit: the main session does that, even if a hook asks you to. Finish by writing `docs/handoffs/[T-000].md` and tell me what I need to check.
+In a new PowerShell window, in the project folder, start `claude --agent [role]`. That also limits the tools and, if hooks are allowed, the folders. If it is refused, start `claude`. Then paste:
+
+> Read `CLAUDE.md`, then `.claude/agents/[role].md`. For this whole session you are that role, and its rules apply to you. Do task [T-000] from `docs/TASKS.md` and nothing else. Change only the files that role may change, and use only the tools listed in its file: no shell commands, even to read files. Don't edit STATUS, TASKS or DECISIONS, and don't commit: the main session does that, even if a hook asks you to. Finish by writing `docs/handoffs/[T-000].md` and tell me what I need to check.
 
 ## Check a role's work, in the main session
 

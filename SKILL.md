@@ -2,7 +2,7 @@
 name: powerbi-agent-build
 description: Plan, build and validate a Power BI dashboard with Claude Code subagents in a HIPAA or other restricted environment, with no MCP servers, plugins or connectors. Use when setting up the project repo and agents, resuming a build ("continue", "where did we leave off", "next task"), running a research, model, report or validation phase on a PBIP project, writing TMDL or PBIR files, reconciling DAX to SQL, or checking files for PHI before a commit, even if the user only says "start the dashboard project".
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Power BI agent build
@@ -34,7 +34,7 @@ If PHI appears in a file, a message or a tool result, stop. Don't repeat, summar
 5. Ask the user to create a blank project in Power BI Desktop and save it as **Power BI project (.pbip)** in the folder. Desktop must create the first files so their schema versions match the installed release. Keep the path short, and out of OneDrive and SharePoint.
 6. Fill in the placeholders in `CLAUDE.md`, `docs/STATUS.md` and `docs/TASKS.md`. Commit.
 7. Run `tools/doctor.ps1` the same way as the scaffold. Fix each FIX it lists, or tell the user what only they can fix. A minimum cell size still waiting on compliance stays open.
-8. Have the user restart Claude Code in the folder, then check `/agents` and `/hooks`. If either is empty or blocked, read `references/blocked-features.md` and tell the user which protection is lost.
+8. Have the user restart Claude Code in the folder, then check `/agents` and `/hooks`. If either is empty, or you can't launch an agent, read `references/blocked-features.md` and tell the user which protection is lost.
 
 ## Resume or run a task
 

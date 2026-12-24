@@ -2,6 +2,12 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.4.1 - 2026-12-23
+Fixes from a trial with skills, hooks and subagents turned off:
+- When Claude can't launch an agent, the main session hands over the role prompt instead of doing the role's work itself
+- The role prompt rules out shell commands, and recommends `claude --agent` first
+- Corrected how to tell that subagents are blocked
+
 ## 0.4.0 - 2026-12-23
 - Projects now include all the guides, in `docs/guide/`, so they work without the skill or any plugin. To add them to an existing project, run the scaffold again: it never overwrites a file
 - Added guides for blocked features, for prompts to paste, and for the workflow, which used to be only in `SKILL.md`
