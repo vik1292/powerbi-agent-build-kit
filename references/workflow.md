@@ -16,7 +16,7 @@ The main session is the orchestrator. It alone edits `STATUS.md`, `TASKS.md` and
 
 1. Pick one task whose dependencies are done. Mark it `in progress`.
 2. Launch the agent for the phase. If you can't launch agents, don't do the agent's work yourself, even if the user only said "continue". Mark the task `in progress`, give the user the filled-in role prompt from `prompts.md` and the command to start that session, and stop. One session that builds and tests the same thing repeats its own mistakes. Give it the task ID, the files to read, the acceptance test and the handoff path. Run builders one at a time, because the report depends on the model.
-3. Check the result yourself: read the diff and the handoff, and run the acceptance test. An agent's claim that it finished is not evidence.
+3. Check the result yourself: read the diff and the handoff, run the acceptance test, and pass anything under "Not tested" on to the user. An agent's claim that it finished is not evidence.
 4. Run `tools/leak-scan.ps1`. Resolve every finding before committing. Only the user can clear one, with `-Approve` in their own PowerShell window. The commit hook scans again; never use `--no-verify`.
 5. Update `TASKS.md` with the evidence and `STATUS.md` with the next action. Commit both with the work, using the task ID.
 
@@ -45,8 +45,10 @@ If an approved metric changes later, reopen its gate: update `METRICS.md`, get a
 These are in the same folder. Read one when its moment comes, not all of them at the start.
 
 - `compliance.md`: setup questions, where PHI hides, release checks
+- `modeling.md`: before designing tables, writing measures or naming anything
 - `powerbi-files.md`: before editing TMDL or PBIR, or when Desktop won't open the project
 - `validation.md`: before writing reconciliation SQL, and before phases 3 and 5
 - `blocked-features.md`: when skills, hooks, subagents or scripts don't work here
 - `prompts.md`: prompts to paste when Claude doesn't pick up the project or can't start an agent
 - `chat-only.md`: when Claude Code isn't available
+- `third-party-notices.md`: license for the adapted parts; no need to read it

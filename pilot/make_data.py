@@ -60,7 +60,7 @@ def answers(visits):
             rows["no-shows"].append([cut, group, len(missed), len(set(missed))])
             rows["completed-visits"].append([cut, group, len(done), len(set(done))])
             rate = f"{len(missed) / (len(missed) + len(done)):.4f}"
-            rows["no-show-rate"].append([cut, group, rate, len(set(missed))])
+            rows["no-show-rate"].append([cut, group, rate, min(len(set(missed)), len(set(done)))])
         for name, found in rows.items():
             if min(r[3] for r in found) >= MINIMUM:
                 out[name] += found

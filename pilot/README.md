@@ -49,6 +49,7 @@ You have no SQL Server for the pilot, so the SQL results are ready-made.
   ```powershell
   Get-Clipboard | Set-Content validation\results\M-001_dax.csv
   ```
+- [ ] Do the same for `checks.dax`, saved as `checks_dax.csv`. Every value should be 0.
 - [ ] The clinic cut for no-shows and the rate should come back **empty**: one clinic has too few people. Claude should switch to region. If you see clinic rows for those two, write that down.
 - [ ] Say "continue" to have the results compared. The overall figures should be:
 

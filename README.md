@@ -72,5 +72,8 @@ Install PowerShell (`brew install powershell`) and change `powershell.exe` to `p
 3. Run the tests: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\run.ps1`, or `pwsh tests/run.ps1`. GitHub also runs them on Windows after each push.
 4. Note the change in `CHANGELOG.md`, and raise the version in `SKILL.md` for a release.
 
+## License notices
+Some modeling, file and testing rules are adapted from Microsoft's [skills-for-fabric](https://github.com/microsoft/skills-for-fabric) (MIT). See `references/third-party-notices.md`.
+
 ## Before you use it
 Get compliance approval before using this on a work computer. Start each project from a fresh copy, and never save a used project back here: it may hold company information.

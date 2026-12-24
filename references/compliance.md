@@ -18,6 +18,7 @@ This is a working checklist, not legal advice. The company's compliance team dec
 | Place | Why | Control |
 |---|---|---|
 | `.pbi/cache.abf` | Local copy of the model's data | Synthetic data in development; ignored by Git; read denied |
+| `.pbi/unappliedChanges.json` | Pending Power Query edits, which can include typed-in rows | Ignored by Git; read denied; apply them in Desktop |
 | `visual.json`, `bookmarks.json` | Filter and slicer selections save literal values | Clear selections before saving; leak scan |
 | TMDL "Enter data" tables | Rows are stored in the file, encoded | Leak scan flags them |
 | Role definitions | Filters can name a person | Use a mapping table; leak scan flags fixed values |

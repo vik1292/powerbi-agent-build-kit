@@ -2,6 +2,17 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.5.0 - 2026-12-23
+Rules adapted from Microsoft's skills-for-fabric (MIT):
+- New `modeling.md` guide: shape, relationships, date table, DAX, names and security
+- `powerbi-files.md` lists the mistakes that stop a model from loading or make Desktop skip a page
+- `validation.md` adds model checks, warning signs, and rerunning every query after a fix
+- Handoffs say what wasn't tested and what was noticed but not changed
+- For a rate, `cell_n` also counts the people in the rest of the denominator, so a small group can't be worked out by subtraction
+- The model keeps a hidden person key, which the small-group check needs
+- Measure descriptions start with the meaning and end with the metric ID
+- Desktop's `unappliedChanges.json` stays out of Git. In an existing project, add it to `.gitignore` by hand
+
 ## 0.4.3 - 2026-12-23
 - Added `pilot/`: a checklist, an invented dataset and the answers it should give
 - Corrected how to save DAX results: DAX query view has a Copy button, not a CSV export

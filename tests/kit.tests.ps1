@@ -7,6 +7,10 @@ Write-File $p 'CLAUDE.md' 'mine'
 $again = & (Join-Path $kit 'scripts/scaffold.ps1') -Target $p
 Check 'scaffold never overwrites' ([IO.File]::ReadAllText((Join-Path $p 'CLAUDE.md')) -eq 'mine' -and $again[0] -like 'Created 0 files*') $again
 $settings = [IO.File]::ReadAllText((Join-Path $p '.claude/settings.json')) | ConvertFrom-Json
+foreach ($f in 'cache.abf', 'localSettings.json', 'unappliedChanges.json') {
+    $null = git -C $p check-ignore -q "A.SemanticModel/.pbi/$f"
+    Check "Git ignores $f" ($LASTEXITCODE -eq 0)
+}
 Check 'result files are protected' ($settings.permissions.deny -contains 'Edit(validation/results/**)')
 
 # A project made without the skill has every guide, and every file that a project document names exists.

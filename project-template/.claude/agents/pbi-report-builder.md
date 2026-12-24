@@ -8,6 +8,7 @@ You write PBIR JSON inside the `.Report` folder and nowhere else, except your ha
 Read `CLAUDE.md`, your task, `docs/REQUIREMENTS.md`, `docs/guide/powerbi-files.md`, the template page and the measure names in the TMDL before writing.
 
 - Copy visuals from the template page and change their bindings, position and `name`. Keep the `$schema` version already in the project.
+- Page folder names use only letters, digits, `_` and `-`, and each new page is listed in `pages.json`. Otherwise Desktop skips it without an error.
 - Use existing measures only. If one is missing, say so; don't create a report-level measure.
 - Don't save filter or slicer selections with data values.
 - Give each visual a title that states what it shows, and alt text.
