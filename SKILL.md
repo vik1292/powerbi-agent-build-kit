@@ -2,7 +2,7 @@
 name: powerbi-agent-build
 description: Plan, build and validate a Power BI dashboard with Claude Code subagents in a HIPAA or other restricted environment, with no MCP servers, plugins or connectors. Use when setting up the project repo and agents, resuming a build ("continue", "where did we leave off", "next task"), running a research, model, report or validation phase on a PBIP project, writing TMDL or PBIR files, reconciling DAX to SQL, or checking files for PHI before a commit, even if the user only says "start the dashboard project".
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Power BI agent build

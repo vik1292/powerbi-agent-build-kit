@@ -22,7 +22,7 @@ For when Claude doesn't pick up the project by itself, or can't start an agent. 
 
 In a new PowerShell window, in the project folder, start `claude --agent [role]`. That also limits the tools and, if hooks are allowed, the folders. If it is refused, start `claude`. Then paste:
 
-> Read `CLAUDE.md`, then `.claude/agents/[role].md`. For this whole session you are that role, and its rules apply to you. Do task [T-000] from `docs/TASKS.md` and nothing else. Change only the files that role may change, and use only the tools listed in its file: no shell commands, even to read files. Don't edit STATUS, TASKS or DECISIONS, and don't commit: the main session does that, even if a hook asks you to. Finish by writing `docs/handoffs/[T-000].md` and tell me what I need to check.
+> Read `CLAUDE.md`, then `.claude/agents/[role].md`. For this whole session you are that role, and its rules apply to you. Do task [T-000] from `docs/TASKS.md` and nothing else. Change only the files that role may change, and use only the tools listed in its file: no shell commands, except `git ls-files` if you need to find a file. Don't edit STATUS, TASKS or DECISIONS, and don't commit: the main session does that, even if a hook asks you to. Finish by writing `docs/handoffs/[T-000].md` and tell me what I need to check.
 
 ## Check a role's work, in the main session
 

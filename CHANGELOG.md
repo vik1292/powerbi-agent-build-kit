@@ -2,6 +2,11 @@
 
 The version is set in the `SKILL.md` frontmatter.
 
+## 0.4.2 - 2026-12-23
+- Simpler rule for small groups: if any group in a cut is too small, the query returns nothing for that cut, and the validator uses a coarser one. Queries no longer drop or merge small groups
+- Added matching SQL and DAX patterns to the validation guide. `cell_n` is counted with the metric's own filters
+- The role prompt allows `git ls-files`, so a role without search tools can find files
+
 ## 0.4.1 - 2026-12-23
 Fixes from a trial with skills, hooks and subagents turned off:
 - When Claude can't launch an agent, the main session hands over the role prompt instead of doing the role's work itself
