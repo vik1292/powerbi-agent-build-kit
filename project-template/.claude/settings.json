@@ -1,0 +1,32 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "deny": [
+      "WebFetch",
+      "mcp__*",
+      "Read(**/.pbi/**)",
+      "Read(*.abf)",
+      "Read(*.pbix)",
+      "Read(restricted/**)"
+    ],
+    "ask": [
+      "WebSearch",
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.ps1"] } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Write|Edit", "hooks": [ { "type": "command", "command": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/scope-guard.ps1"] } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.ps1"] } ] }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Filter values reviewed and confirmed not to be PHI, one per line.
+# The leak scan ignores these. Only the user adds lines.
